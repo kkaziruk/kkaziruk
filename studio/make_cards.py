@@ -3,6 +3,7 @@
     python make_cards.py        needs Google Chrome and Pillow
 """
 import base64
+import json
 import math
 import random
 import shutil
@@ -18,7 +19,7 @@ from pieces import piece
 
 HERE = Path(__file__).parent
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-INK, PANEL, BONE, MUTED, BRASS, LIGHT, DARK = "#0f1f1b", "#16302a", "#f3ead7", "#b4c2b7", "#e0a93f", "#e9dcc0", "#5d8a74"
+INK, PANEL, BONE, MUTED, BRASS, LIGHT, DARK, PAPER = "#0f1f1b", "#16302a", "#f3ead7", "#b4c2b7", "#e0a93f", "#e9dcc0", "#5d8a74", "#efeadf"
 
 
 def photo(name, fit="cover", at="center", back=INK):
@@ -31,36 +32,19 @@ def drawing(body, back=LIGHT):
             f'font-family="Mono" font-size="17">{body}</svg>')
 
 
-def chip():
-    """One packet's way through PP-1: bytes in, checked, then forwarded, rewritten or dropped."""
-    out = []
-    for i in range(9):                                       # pads around the die
-        p = 172 + i * 34
-        out.append(f'<rect x="{p}" y="26" width="20" height="26" rx="2" fill="{BRASS}"/><rect x="{p}" y="308" width="20" height="26" rx="2" fill="{BRASS}"/>')
-    for i in range(6):
-        p = 76 + i * 37
-        out.append(f'<rect x="124" y="{p}" width="26" height="20" rx="2" fill="{BRASS}"/><rect x="490" y="{p}" width="26" height="20" rx="2" fill="{BRASS}"/>')
-    out.append(f'<rect x="158" y="60" width="324" height="240" rx="4" fill="{PANEL}"/>')
-    for x, y, w, h, name in [(178, 80, 120, 90, "receive"), (178, 190, 120, 90, "check"), (322, 80, 140, 56, "forward"), (322, 152, 140, 56, "rewrite"), (322, 224, 140, 56, "drop")]:
-        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{DARK}"/><text x="{x + w / 2}" y="{y + h / 2 + 6}" text-anchor="middle" fill="{BONE}">{name}</text>')
-    out.append(f'<g fill="none" stroke="{BRASS}" stroke-width="3"><path d="M20 125H178M238 170v20M298 235h12V108h12M310 180h12M310 235v17h12M462 108h158"/></g>')
-    for i in range(4):
-        out.append(f'<rect x="{18 + i * 27}" y="114" width="20" height="22" rx="2" fill="{INK}"/>')
-    return drawing("".join(out))
-
-
 def matching():
-    """Clubs on the left, professors on the right: the chosen pairs in brass, the options in green."""
-    rng, n = random.Random(7), 9
-    ys = [36 + i * 36 for i in range(n)]
-    pick = list(range(n))
-    rng.shuffle(pick)
-    curve = lambda a, b: f"M170 {ys[a]}C300 {ys[a]} 340 {ys[b]} 470 {ys[b]}"
-    faint = "".join(f'<path d="{curve(a, b)}"/>' for a in range(n) for b in rng.sample(range(n), 4))
-    chosen = "".join(f'<path d="{curve(a, b)}"/>' for a, b in enumerate(pick))
-    dots = "".join(f'<rect x="146" y="{y - 11}" width="22" height="22" rx="2" fill="{BONE}"/><circle cx="484" cy="{y}" r="11" fill="{BRASS}"/>' for y in ys)
-    names = f'<text x="128" y="42" text-anchor="end" fill="{BONE}">clubs</text><text x="510" y="42" fill="{BONE}">professors</text>'
-    return drawing(f'<g fill="none" stroke="{DARK}" stroke-width="1.500">{faint}</g><g fill="none" stroke="{BRASS}" stroke-width="4">{chosen}</g>{dots}{names}', PANEL)
+    """The invented season in the matcher's repository: every allowed pair, and the ones the solver chose."""
+    season = json.loads((HERE / "season.json").read_text())
+    left = lambda c: 22 + c * 316 / (season["clubs"] - 1)
+    right = lambda p: 22 + p * 316 / (season["profs"] - 1)
+    curve = lambda c, p: f'<path d="M104 {left(c):.1f}C270 {left(c):.1f} 370 {right(p):.1f} 536 {right(p):.1f}"/>'
+    faint = "".join(curve(c, p) for c, p in season["allowed"])
+    chosen = "".join(curve(c, p) for c, p in enumerate(season["chosen"]) if p is not None)
+    dots = "".join(f'<rect x="96" y="{left(c) - 2.2:.1f}" width="8" height="4.4" fill="{BONE if p is not None else DARK}"/>' for c, p in enumerate(season["chosen"]))
+    dots += "".join(f'<circle cx="540" cy="{right(p):.1f}" r="3" fill="{BRASS}"/>' for p in range(season["profs"]))
+    names = f'<text x="82" y="186" text-anchor="end" fill="{BONE}">52</text><text x="82" y="206" text-anchor="end" fill="{MUTED}" font-size="14">clubs</text>' \
+            f'<text x="556" y="186" fill="{BONE}">41</text><text x="556" y="206" fill="{MUTED}" font-size="14">faculty</text>'
+    return drawing(f'<g fill="none" stroke="{DARK}" stroke-width=".7" opacity=".55">{faint}</g><g fill="none" stroke="{BRASS}" stroke-width="1.900">{chosen}</g>{dots}{names}', INK)
 
 
 def voice():
@@ -85,12 +69,12 @@ def court():
 
 # name: piece, title, one line, picture
 PROJECTS = {
-    "pp1-packet-processor": ("k", "PP-1 packet processor", "A chip that checks, forwards, rewrites or drops network packets", chip()),
-    "tuktuk-robot": ("n", "Tuk-tuk", "A self-driving auto-rickshaw that says what it is doing", photo("tuktuk.jpg", at="center 74%")),
-    "hesburgh-matching": ("q", "Hesburgh matching", "Decides which professor speaks at which alumni club", matching()),
-    "voxa": ("b", "Voxa", "An AI tutor you reach by calling a phone number", voice()),
+    "pp1-packet-processor": ("k", "Packet processor chip", "Checks every packet in hardware, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=PAPER)),
+    "tuktuk-robot": ("n", "Tuk-tuk", "Follows a lane, reads signs, and recovers when it is pushed off the road", photo("tuktuk.jpg", fit="contain", back=PAPER)),
+    "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Assigns 41 professors to 52 clubs, weighing every choice against all the others", matching()),
+    "voxa": ("b", "Voxa", "A live AI tutor over an ordinary phone line", voice()),
     "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back="#fff")),
-    "c-from-the-ground-up": ("p", "C from the ground up", "Chess, fractals and data structures in plain C", photo("c.jpg")),
+    "c-from-the-ground-up": ("p", "C from the ground up", "A chess rules engine, fractals and data structures in plain C", photo("c.jpg")),
     "prompt-guardian": ("p", "Prompt Guardian", "Shows how much of your thinking you are handing to an AI", photo("prompt.jpg", at="center top")),
     "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Basketball scores on Android that survive a lost connection", court()),
     "asteroids": ("p", "Asteroids", "The arcade game, in Python", photo("asteroids.jpg")),
@@ -116,14 +100,14 @@ def card(name):
     kind, title, line, art = PROJECTS[name]
     return 640, 520, f'''<div style="width:640px;height:520px;background:{PANEL};border-radius:14px;overflow:hidden">
 <div style="position:relative;height:350px;overflow:hidden">{art}</div>
-<div style="display:flex;gap:22px;padding:24px 26px;align-items:flex-start">{tile(kind, 76)}
+<div style="display:flex;gap:20px;padding:24px 26px;align-items:flex-start">{tile(kind, 60)}
 <div><div style="font:34px/1.15 Young;color:{BONE}">{title}</div><div style="font:23px/1.35 Sans;color:{MUTED};margin-top:8px">{line}</div></div></div></div>'''
 
 
 def banner(name):
     kind, title, line, art = PROJECTS[name]
     return 1280, 360, f'''<div style="width:1280px;height:360px;background:{PANEL};border-radius:14px;overflow:hidden;display:flex">
-<div style="width:700px;box-sizing:border-box;padding:0 40px 0 56px;display:flex;flex-direction:column;justify-content:center;gap:20px">{tile(kind, 84)}
+<div style="width:700px;box-sizing:border-box;padding:0 40px 0 56px;display:flex;flex-direction:column;justify-content:center;gap:20px">{tile(kind, 60)}
 <div style="font:50px/1.12 Young;color:{BONE}">{title}</div><div style="font:26px/1.35 Sans;color:{MUTED}">{line}</div></div>
 <div style="position:relative;flex:1;overflow:hidden">{art.replace("slice", "meet")}</div></div>'''
 

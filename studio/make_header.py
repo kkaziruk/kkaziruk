@@ -126,12 +126,12 @@ def main():
         body.append(mono.draw(text, 64, 398, 30, BRASS, f'class="a" style="animation-name:n{i}" opacity="{1 if last else 0}"'))
 
     text = [
-        serif.draw("Zack", 60, 138, 92, BONE), serif.draw("Kazirukanyo", 60, 230, 92, BONE),
+        serif.draw("Kaza-Zack", 60, 138, 92, BONE), serif.draw("Kazirukanyo", 60, 230, 92, BONE),
         sans.draw("I build things that have to work outside the editor:", 64, 288, 23, MUTED),
         sans.draw("a chip, a robot, a tutor you can phone.", 64, 320, 23, MUTED),
         sans.draw("Morphy, Paris 1858", 290, 396, 17, MUTED),
     ]
-    alt = ("Zack Kazirukanyo. I build things that have to work outside the editor: a chip, a robot, a tutor you can phone. "
+    alt = ("Kaza-Zack Kazirukanyo. I build things that have to work outside the editor: a chip, a robot, a tutor you can phone. "
            "Beside the name, a chessboard replays Morphy's Opera Game from Paris, 1858.")
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{alt}"><style>'
            f'.a{{animation-duration:{total}s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}'

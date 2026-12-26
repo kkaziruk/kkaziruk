@@ -72,13 +72,13 @@ PROJECTS = {
     "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=STAGE)),
     "tuktuk-robot": ("n", "Tuk-tuk", "Follows a lane, reads signs, and tells you what it's doing", photo("tuktuk.jpg", fit="contain", back=STAGE)),
     "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Matches professors with alumni clubs", matching()),
+    "tactile-shirt": ("p", "Tactile shirt", "Tells how you're bench pressing", photo("shirt.jpg", at="center bottom")),
     "voxa": ("b", "Voxa", "An AI tutor you can phone", voice()),
     "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back=BONE).replace('<div style="', '<div style="background-blend-mode:multiply;')),
     "c-from-the-ground-up": ("p", "C from the ground up", "A chess game, fractals and more, in C", photo("c.jpg")),
     "prompt-guardian": ("p", "Prompt Guardian", "Shows how much of the work you're handing to AI", photo("prompt.jpg", at="center top")),
     "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Basketball scores that work offline", court()),
     "asteroids": ("p", "Asteroids", "My version of the arcade game", photo("asteroids.jpg")),
-    "tactile-shirt": ("p", "Tactile shirt", "Shows where you press it, live", photo("shirt.jpg", at="center 30%")),
 }
 CARDS = list(PROJECTS)[:6]
 

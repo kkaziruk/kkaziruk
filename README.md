@@ -3,7 +3,7 @@
 <p>
 <a href="https://kkaziruk.github.io/packet-processor-chip/"><img src="img/card-packet-processor-chip.png" width="415" alt="Packet processor chip: checks every packet, then forwards, rewrites or drops it."></a>
 <a href="https://kkaziruk.github.io/tuktuk-robot/"><img src="img/card-tuktuk-robot.png" width="415" alt="Tuk-tuk: follows a lane, reads signs, and tells you what it's doing."></a>
-<a href="https://github.com/kkaziruk/chess-improvement-system"><img src="img/card-chess-improvement-system.png" width="415" alt="Chess improvement system: finds what costs me points, then trains it."></a>
+<a href="https://kkaziruk.github.io/chess-improvement-system/"><img src="img/card-chess-improvement-system.png" width="415" alt="Chess improvement system: finds what costs me points, then trains it."></a>
 <a href="https://kkaziruk.github.io/hesburgh-matching/"><img src="img/card-hesburgh-matching.png" width="415" alt="Hesburgh Lecture Matching: matches professors with alumni clubs."></a>
 <a href="https://kkaziruk.github.io/tactile-shirt/"><img src="img/card-tactile-shirt.png" width="415" alt="Tactile shirt: tells how you're bench pressing."></a>
 <a href="https://github.com/kkaziruk/voxa"><img src="img/card-voxa.png" width="415" alt="Voxa: an AI tutor you can phone."></a>
@@ -15,7 +15,7 @@
 
 **[Tuk-tuk](https://kkaziruk.github.io/tuktuk-robot/).** My autonomous auto rickshaw. It follows a lane, reads the signs at intersections, and tells you out loud what it's doing. [See the build](https://kkaziruk.github.io/tuktuk-robot/) · [Code](https://github.com/kkaziruk/tuktuk-robot)
 
-**[Chess improvement system](https://github.com/kkaziruk/chess-improvement-system).** It studies my games, finds the habits that cost me points, and makes me defend my plans against Stockfish.
+**[Chess improvement system](https://kkaziruk.github.io/chess-improvement-system/).** It studies my games, finds the habits that cost me points, and makes me defend my plans against Stockfish. [Try the board](https://kkaziruk.github.io/chess-improvement-system/) · [Code](https://github.com/kkaziruk/chess-improvement-system)
 
 **[Hesburgh Lecture Matching](https://kkaziruk.github.io/hesburgh-matching/).** The tool I built to match Notre Dame professors with the alumni clubs that want them to speak. [Open the matcher](https://kkaziruk.github.io/hesburgh-matching/) · [Code](https://github.com/kkaziruk/hesburgh-matching)
 

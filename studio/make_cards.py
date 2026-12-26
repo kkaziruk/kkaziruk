@@ -69,14 +69,14 @@ def court():
 
 # name: piece, title, one line, picture
 PROJECTS = {
-    "pp1-packet-processor": ("k", "Packet processor chip", "Checks every packet in hardware, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=PAPER)),
-    "tuktuk-robot": ("n", "Tuk-tuk", "Follows a lane, reads signs, and recovers when it is pushed off the road", photo("tuktuk.jpg", fit="contain", back=PAPER)),
-    "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Assigns 41 professors to 52 clubs, weighing every choice against all the others", matching()),
-    "voxa": ("b", "Voxa", "A live AI tutor over an ordinary phone line", voice()),
+    "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet in hardware, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=PAPER)),
+    "tuktuk-robot": ("n", "Tuk-tuk", "Self-driving, with lane following, sign reading and recovery", photo("tuktuk.jpg", fit="contain", back=PAPER)),
+    "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Exact constrained assignment of 41 professors to 52 clubs", matching()),
+    "voxa": ("b", "Voxa", "Real-time AI tutoring over an ordinary phone call", voice()),
     "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back="#fff")),
     "c-from-the-ground-up": ("p", "C from the ground up", "A chess rules engine, fractals and data structures in plain C", photo("c.jpg")),
-    "prompt-guardian": ("p", "Prompt Guardian", "Shows how much of your thinking you are handing to an AI", photo("prompt.jpg", at="center top")),
-    "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Basketball scores on Android that survive a lost connection", court()),
+    "prompt-guardian": ("p", "Prompt Guardian", "Chrome extension that scores how much work a prompt hands to an AI", photo("prompt.jpg", at="center top")),
+    "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Offline-first college basketball scores for Android", court()),
     "asteroids": ("p", "Asteroids", "The arcade game, in Python", photo("asteroids.jpg")),
     "tactile-shirt": ("p", "Tactile shirt", "Two pressure-sensing grids and a live heatmap", photo("shirt.jpg", at="center 30%")),
 }

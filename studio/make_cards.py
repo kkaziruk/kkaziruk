@@ -120,7 +120,7 @@ def shoot(job):
         subprocess.run([CHROME, "--headless", "--no-sandbox", "--disable-gpu", f"--user-data-dir={tmp}/chrome", "--hide-scrollbars", "--force-device-scale-factor=2",
                         "--default-background-color=00000000", f"--window-size={w},{h}", f"--screenshot={tmp}/shot.png", page.as_uri()], check=True, capture_output=True)
         out.parent.mkdir(exist_ok=True)
-        Image.open(f"{tmp}/shot.png").crop((0, 0, 2 * w, 2 * h)).quantize(256, method=Image.Quantize.FASTOCTREE).save(out)
+        Image.open(f"{tmp}/shot.png").crop((0, 0, 2 * w, 2 * h)).save(out)
     return out.name
 
 

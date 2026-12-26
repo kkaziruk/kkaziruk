@@ -17,7 +17,7 @@
 
 **[Voxa](https://github.com/kkaziruk/voxa).** An AI tutor you can phone, built with Mahmoud "Mansy" Hafez. You call a number, say what you want to learn, and it teaches you in your own language.
 
-**[FoundFolio](https://github.com/kkaziruk/foundfolio).** A lost and found for university campuses.
+**[FoundFolio](https://github.com/kkaziruk/foundfolio).** A lost and found for university campuses, built with Jane.
 
 **[C from the ground up](https://github.com/kkaziruk/c-from-the-ground-up).** My C from Fundamentals of Computing: a two-player chess game, fractals and more.
 

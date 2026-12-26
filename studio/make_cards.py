@@ -67,10 +67,26 @@ def court():
                    f'<circle cx="72" cy="180" r="9" fill="none" stroke="{BRASS}" stroke-width="4"/><circle cx="568" cy="180" r="9" fill="none" stroke="{BONE}" stroke-width="3"/>')
 
 
+def findings():
+    """The planning board beside my four biggest gaps: my score in gold, the score to expect in grey, hollow if tentative."""
+    board = base64.b64encode((HERE / "photos" / "chess.jpg").read_bytes()).decode()
+    x = lambda percent: 398 + (percent - 20) * 4.1
+    rows = [("Winning, under a minute left", 54.6, 70.6, True), ("Slow play on moves 11 to 25", 34.2, 46.4, True),
+            ("Ruy Lopez as Black", 24.5, 45.6, False), ("Closed e4/e5 centres as Black", 29.5, 46.4, False)]
+    out = [f'<image href="data:image/jpeg;base64,{board}" x="24" y="30" width="300" height="300"/>']
+    for i, (name, mine, expected, strong) in enumerate(rows):
+        y = 76 + i * 76
+        out.append(f'<text x="348" y="{y - 24}" fill="{BONE}" font-size="18">{name}</text><text x="{x(mine) - 16}" y="{y + 6}" text-anchor="end" fill="{BRASS}" font-size="16">{mine:.0f}%</text>'
+                   f'<path d="M{x(mine)} {y}H{x(expected)}" stroke="{BRASS}" stroke-width="2"/><circle cx="{x(expected)}" cy="{y}" r="6" fill="{MUTED}"/>'
+                   f'<circle cx="{x(mine)}" cy="{y}" r="8" fill="{BRASS if strong else INK}" stroke="{BRASS}" stroke-width="2.5"/>')
+    return drawing(f'<g font-family="Sans">{"".join(out)}</g>')
+
+
 # name: piece, title, one line, picture
 PROJECTS = {
     "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=STAGE)),
     "tuktuk-robot": ("n", "Tuk-tuk", "Follows a lane, reads signs, and tells you what it's doing", photo("tuktuk.jpg", fit="contain", back=STAGE)),
+    "chess-improvement-system": ("p", "Chess improvement system", "Finds what costs me points, then trains it", findings()),
     "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Matches professors with alumni clubs", matching()),
     "tactile-shirt": ("p", "Tactile shirt", "Tells how you're bench pressing", photo("shirt.jpg", at="center bottom")),
     "voxa": ("b", "Voxa", "An AI tutor you can phone", voice()),
@@ -80,7 +96,7 @@ PROJECTS = {
     "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Basketball scores that work offline", court()),
     "asteroids": ("p", "Asteroids", "My version of the arcade game", photo("asteroids.jpg")),
 }
-CARDS = list(PROJECTS)[:6]
+CARDS = list(PROJECTS)[:8]
 
 
 def fonts():

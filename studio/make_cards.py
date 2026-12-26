@@ -19,7 +19,7 @@ from pieces import piece
 
 HERE = Path(__file__).parent
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-INK, PANEL, BONE, MUTED, BRASS, LIGHT, DARK, PAPER = "#0f1f1b", "#16302a", "#f3ead7", "#b4c2b7", "#e0a93f", "#e9dcc0", "#5d8a74", "#efeadf"
+INK, PANEL, BONE, MUTED, BRASS, DARK, HAIR = "#0c0b0a", "#12110f", "#f2ead8", "#a8a08d", "#cdb079", "#3b3427", "#4a4130"
 
 
 def photo(name, fit="cover", at="center", back=INK):
@@ -27,7 +27,7 @@ def photo(name, fit="cover", at="center", back=INK):
     return f'<div style="position:absolute;inset:0;background:{back} url(data:image/jpeg;base64,{data}) {at}/{fit} no-repeat"></div>'
 
 
-def drawing(body, back=LIGHT):
+def drawing(body, back=INK):
     return (f'<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;background:{back}" '
             f'font-family="Mono" font-size="17">{body}</svg>')
 
@@ -44,36 +44,36 @@ def matching():
     dots += "".join(f'<circle cx="540" cy="{right(p):.1f}" r="3" fill="{BRASS}"/>' for p in range(season["profs"]))
     names = f'<text x="82" y="186" text-anchor="end" fill="{BONE}">52</text><text x="82" y="206" text-anchor="end" fill="{MUTED}" font-size="14">clubs</text>' \
             f'<text x="556" y="186" fill="{BONE}">41</text><text x="556" y="206" fill="{MUTED}" font-size="14">faculty</text>'
-    return drawing(f'<g fill="none" stroke="{DARK}" stroke-width=".7" opacity=".55">{faint}</g><g fill="none" stroke="{BRASS}" stroke-width="1.900">{chosen}</g>{dots}{names}', INK)
+    return drawing(f'<g fill="none" stroke="{DARK}" stroke-width=".7" opacity=".55">{faint}</g><g fill="none" stroke="{BRASS}" stroke-width="1.900">{chosen}</g>{dots}{names}')
 
 
 def voice():
     """A phone call as two voices taking turns."""
     rng, out = random.Random(3), []
-    for row, (y, color, turns) in enumerate([(120, PANEL, [(0, 13), (30, 44)]), (240, "#b3761b", [(14, 29), (45, 56)])]):
+    for row, (y, color, turns) in enumerate([(120, BONE, [(0, 13), (30, 44)]), (240, BRASS, [(14, 29), (45, 56)])]):
         for i in range(56):
             talking = any(a <= i < b for a, b in turns)
             h = (16 + 70 * abs(math.sin(i * .9)) * rng.uniform(.5, 1)) if talking else 5
             out.append(f'<rect x="{42 + i * 10}" y="{y - h / 2:.1f}" width="6" height="{h:.1f}" rx="3" fill="{color}"/>')
-    out.append(f'<text x="42" y="52" fill="{PANEL}">caller</text><text x="42" y="322" fill="#8a5a12">Voxa</text>')
+    out.append(f'<text x="42" y="52" fill="{MUTED}">caller</text><text x="42" y="322" fill="{BRASS}">Voxa</text>')
     return drawing("".join(out))
 
 
 def court():
     """A basketball court from above, seen as lines."""
-    return drawing(f'<g fill="none" stroke="{BONE}" stroke-width="4"><rect x="40" y="30" width="560" height="300"/><path d="M320 30v300"/><circle cx="320" cy="180" r="46"/>'
+    return drawing(f'<g fill="none" stroke="{BRASS}" stroke-width="2.5"><rect x="40" y="30" width="560" height="300"/><path d="M320 30v300"/><circle cx="320" cy="180" r="46"/>'
                    f'<path d="M40 130h130v100H40M600 130H470v100h130"/><path d="M170 134a46 46 0 0 1 0 92M470 134a46 46 0 0 0 0 92"/>'
                    f'<path d="M40 56h50a130 130 0 0 1 0 248H40M600 56h-50a130 130 0 0 0 0 248h50"/></g>'
-                   f'<circle cx="72" cy="180" r="9" fill="none" stroke="{BRASS}" stroke-width="4"/><circle cx="568" cy="180" r="9" fill="none" stroke="{BRASS}" stroke-width="4"/>', DARK)
+                   f'<circle cx="72" cy="180" r="9" fill="none" stroke="{BRASS}" stroke-width="4"/><circle cx="568" cy="180" r="9" fill="none" stroke="{BONE}" stroke-width="3"/>')
 
 
 # name: piece, title, one line, picture
 PROJECTS = {
-    "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet in hardware, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=PAPER)),
-    "tuktuk-robot": ("n", "Tuk-tuk", "Self-driving, with lane following, sign reading and recovery", photo("tuktuk.jpg", fit="contain", back=PAPER)),
+    "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet in hardware, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=INK)),
+    "tuktuk-robot": ("n", "Tuk-tuk", "Self-driving, with lane following, sign reading and recovery", photo("tuktuk.jpg", fit="contain", back=INK)),
     "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Exact constrained assignment of 41 professors to 52 clubs", matching()),
     "voxa": ("b", "Voxa", "Real-time AI tutoring over an ordinary phone call", voice()),
-    "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back="#fff")),
+    "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back=BONE).replace('<div style="', '<div style="background-blend-mode:multiply;')),
     "c-from-the-ground-up": ("p", "C from the ground up", "A chess rules engine, fractals and data structures in plain C", photo("c.jpg")),
     "prompt-guardian": ("p", "Prompt Guardian", "Chrome extension that scores how much work a prompt hands to an AI", photo("prompt.jpg", at="center top")),
     "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Offline-first college basketball scores for Android", court()),
@@ -92,24 +92,24 @@ def fonts():
 
 
 def tile(kind, size):
-    return (f'<div style="width:{size}px;height:{size}px;background:{BRASS};border-radius:6px;flex:none">'
-            f'<svg viewBox="0 0 100 100">{piece(kind, INK, INK, 1)}</svg></div>').replace(f'fill="{INK}" stroke="none"', f'fill="{BRASS}" stroke="none"')
+    """The project's chess piece in gold line, like the knight in the profile picture."""
+    return f'<svg viewBox="8 6 84 88" style="width:{size}px;height:{size}px;flex:none">{piece(kind, "none", BRASS, 2.6)}</svg>'
 
 
 def card(name):
     kind, title, line, art = PROJECTS[name]
-    return 640, 520, f'''<div style="width:640px;height:520px;background:{PANEL};border-radius:14px;overflow:hidden">
-<div style="position:relative;height:350px;overflow:hidden">{art}</div>
+    return 640, 520, f'''<div style="width:640px;height:520px;box-sizing:border-box;background:{PANEL};border:1.5px solid {HAIR};border-radius:14px;overflow:hidden">
+<div style="position:relative;height:350px;overflow:hidden;border-bottom:1.5px solid {HAIR}">{art}</div>
 <div style="display:flex;gap:20px;padding:24px 26px;align-items:flex-start">{tile(kind, 60)}
 <div><div style="font:34px/1.15 Young;color:{BONE}">{title}</div><div style="font:23px/1.35 Sans;color:{MUTED};margin-top:8px">{line}</div></div></div></div>'''
 
 
 def banner(name):
     kind, title, line, art = PROJECTS[name]
-    return 1280, 360, f'''<div style="width:1280px;height:360px;background:{PANEL};border-radius:14px;overflow:hidden;display:flex">
+    return 1280, 360, f'''<div style="width:1280px;height:360px;box-sizing:border-box;background:{PANEL};border:1.5px solid {HAIR};border-radius:14px;overflow:hidden;display:flex">
 <div style="width:700px;box-sizing:border-box;padding:0 40px 0 56px;display:flex;flex-direction:column;justify-content:center;gap:20px">{tile(kind, 60)}
 <div style="font:50px/1.12 Young;color:{BONE}">{title}</div><div style="font:26px/1.35 Sans;color:{MUTED}">{line}</div></div>
-<div style="position:relative;flex:1;overflow:hidden">{art.replace("slice", "meet")}</div></div>'''
+<div style="position:relative;flex:1;overflow:hidden;border-left:1.5px solid {HAIR}">{art.replace("slice", "meet")}</div></div>'''
 
 
 def shoot(job):

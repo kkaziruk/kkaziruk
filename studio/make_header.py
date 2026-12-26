@@ -22,8 +22,8 @@ GAME = ("e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 N
 
 W, H = 1200, 460
 SQ, BX, BY = 47, 770, 42                     # square size and the board's corner
-INK, PANEL, BONE, MUTED, BRASS = "#0f1f1b", "#16302a", "#f3ead7", "#a9b8ac", "#e0a93f"
-LIGHT, DARK = "#e9dcc0", "#5d8a74"
+INK, PANEL, BONE, MUTED, BRASS, HAIR = "#0c0b0a", "#12110f", "#f2ead8", "#a8a08d", "#cdb079", "#4a4130"
+LIGHT, DARK = "#312a1e", "#171511"
 STEP, SLIDE, START, HOLD = 1.0, 0.32, 1.2, 5.0   # seconds
 
 
@@ -95,14 +95,14 @@ def main():
         x, y = corner(move.to_square)
         last = i == len(shown) - 1
         end = total if last else t + STEP
-        css.append(f"@keyframes h{i}{{0%,{pct(t)}{{opacity:0}}{pct(t + .05)},{pct(end - .02)}{{opacity:.75}}{pct(end) if not last else '100%'}"
-                   f"{{opacity:{'.75' if last else 0}}}100%{{opacity:{'.75' if last else 0}}}}}")
-        marks.append(f'<rect class="a" style="animation-name:h{i}" x="{x}" y="{y}" width="{SQ}" height="{SQ}" fill="{BRASS}" opacity="{.75 if last else 0}"/>')
+        css.append(f"@keyframes h{i}{{0%,{pct(t)}{{opacity:0}}{pct(t + .05)},{pct(end - .02)}{{opacity:.45}}{pct(end) if not last else '100%'}"
+                   f"{{opacity:{'.45' if last else 0}}}100%{{opacity:{'.45' if last else 0}}}}}")
+        marks.append(f'<rect class="a" style="animation-name:h{i}" x="{x}" y="{y}" width="{SQ}" height="{SQ}" fill="{BRASS}" opacity="{.45 if last else 0}"/>')
     body += marks
 
     # pieces that never leave their square go first, so moving pieces pass over them
     for n, m in enumerate(sorted(men, key=lambda m: len(m["path"]))):
-        fill, line = (BONE, INK) if m["kind"].isupper() else ("#1b2b27", BONE)
+        fill, line = (BONE, INK) if m["kind"].isupper() else (INK, BRASS)
         frames, (x, y) = [], corner(m["path"][0][1])
         frames.append(f"0%{{transform:translate({x}px,{y}px);opacity:1}}")
         for t, s in m["path"][1:]:
@@ -123,23 +123,21 @@ def main():
         last = i == len(shown) - 1
         end = total if last else t + STEP
         css.append(f"@keyframes n{i}{{0%,{pct(t)}{{opacity:0}}{pct(t + .01)},{pct(end - .01)}{{opacity:1}}{pct(end)},100%{{opacity:{1 if last else 0}}}}}")
-        body.append(mono.draw(text, 64, 398, 30, BRASS, f'class="a" style="animation-name:n{i}" opacity="{1 if last else 0}"'))
+        body.append(mono.draw(text, 64, 370, 30, BRASS, f'class="a" style="animation-name:n{i}" opacity="{1 if last else 0}"'))
 
     text = [
-        serif.draw("Kaza-Zack", 60, 138, 92, BONE), serif.draw("Kazirukanyo", 60, 230, 92, BONE),
-        sans.draw("University of Notre Dame", 64, 288, 23, MUTED),
-        sans.draw("Chip design, robotics, optimization", 64, 320, 23, MUTED),
-        sans.draw("Morphy, Paris 1858", 290, 396, 17, MUTED),
+        serif.draw("Kaza-Zack", 60, 184, 92, BONE), serif.draw("Kazirukanyo", 60, 276, 92, BONE),
+        sans.draw("Morphy, Paris 1858", 290, 368, 17, MUTED),
     ]
-    alt = ("Kaza-Zack Kazirukanyo. University of Notre Dame. Chip design, robotics, optimization. "
+    alt = ("Kaza-Zack Kazirukanyo. "
            "Beside the name, a chessboard replays Morphy's Opera Game from Paris, 1858.")
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{alt}"><style>'
            f'.a{{animation-duration:{total}s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}'
            f'@media (prefers-reduced-motion:reduce){{.a{{animation:none}}}}{"".join(css)}</style>'
-           f'<rect width="{W}" height="{H}" rx="18" fill="{PANEL}"/>'
-           f'<rect x="{BX - 10}" y="{BY - 10}" width="{8 * SQ + 20}" height="{8 * SQ + 20}" rx="8" fill="{INK}"/>'
+           f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="18" fill="{PANEL}" stroke="{HAIR}" stroke-width="1.5"/>'
+           f'<rect x="{BX - 10}" y="{BY - 10}" width="{8 * SQ + 20}" height="{8 * SQ + 20}" rx="4" fill="{INK}" stroke="{BRASS}" stroke-width="1.5"/>'
            f'<rect x="{BX}" y="{BY}" width="{8 * SQ}" height="{8 * SQ}" fill="{LIGHT}"/>'
-           f'{"".join(body)}<path d="M64 352h120" stroke="{BRASS}" stroke-width="3"/>{"".join(text)}</svg>')
+           f'{"".join(body)}<path d="M64 324h120" stroke="{BRASS}" stroke-width="2"/>{"".join(text)}</svg>')
     out = HERE.parent / "img" / "header.svg"
     out.write_text(svg)
     print(out, len(svg) // 1024, "KB,", total, "seconds")

@@ -1,4 +1,4 @@
-<a href="https://github.com/kkaziruk?tab=repositories"><img src="img/header.svg" width="100%" alt="Kaza-Zack Kazirukanyo. University of Notre Dame. Chip design, robotics, optimization. Beside the name, a chessboard replays Morphy's Opera Game from Paris, 1858."></a>
+<a href="https://github.com/kkaziruk?tab=repositories"><img src="img/header.svg" width="100%" alt="Kaza-Zack Kazirukanyo. Beside the name, a chessboard replays Morphy's Opera Game from Paris, 1858."></a>
 
 <p>
 <a href="https://github.com/kkaziruk/packet-processor-chip"><img src="img/card-packet-processor-chip.png" width="415" alt="Packet processor chip: checks every packet in hardware, then forwards, rewrites or drops it."></a>

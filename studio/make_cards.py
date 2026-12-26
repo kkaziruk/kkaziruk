@@ -19,7 +19,7 @@ from pieces import piece
 
 HERE = Path(__file__).parent
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-INK, PANEL, BONE, MUTED, BRASS, DARK, HAIR = "#0c0b0a", "#12110f", "#f2ead8", "#a8a08d", "#cdb079", "#3b3427", "#4a4130"
+INK, PANEL, BONE, MUTED, BRASS, DARK, HAIR, STAGE = "#0c0b0a", "#12110f", "#f2ead8", "#a8a08d", "#cdb079", "#3b3427", "#4a4130", "#24211c"
 
 
 def photo(name, fit="cover", at="center", back=INK):
@@ -69,8 +69,8 @@ def court():
 
 # name: piece, title, one line, picture
 PROJECTS = {
-    "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet in hardware, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=INK)),
-    "tuktuk-robot": ("n", "Tuk-tuk", "Self-driving, with lane following, sign reading and recovery", photo("tuktuk.jpg", fit="contain", back=INK)),
+    "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet in hardware, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=STAGE)),
+    "tuktuk-robot": ("n", "Tuk-tuk", "Self-driving, with lane following, sign reading and recovery", photo("tuktuk.jpg", fit="contain", back=STAGE)),
     "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Exact constrained assignment of 41 professors to 52 clubs", matching()),
     "voxa": ("b", "Voxa", "Real-time AI tutoring over an ordinary phone call", voice()),
     "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back=BONE).replace('<div style="', '<div style="background-blend-mode:multiply;')),

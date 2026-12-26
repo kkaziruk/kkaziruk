@@ -22,6 +22,4 @@ I study at the University of Notre Dame. Each project below has a piece on the b
 
 **Also here:** [Prompt Guardian](https://github.com/kkaziruk/prompt-guardian), a Chrome extension that shows how much of your thinking you are handing to an AI. [Tactile shirt](https://github.com/kkaziruk/tactile-shirt), two pressure-sensing grids and a live heatmap. [NCAA scoreboard](https://github.com/kkaziruk/ncaa-scoreboard-android) for Android. [Asteroids](https://github.com/kkaziruk/asteroids) in Python.
 
-I choose the problem, make the design decisions, and test on the real thing. I use AI heavily for the code.
-
 <sub>The board above is drawn by [a short Python script](studio/make_header.py).</sub>

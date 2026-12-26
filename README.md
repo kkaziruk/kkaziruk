@@ -1,23 +1,26 @@
 <a href="https://github.com/kkaziruk?tab=repositories"><img src="img/header.svg" width="100%" alt="Kaza-Zack Kazirukanyo. Beside the name, a chessboard replays Morphy's Opera Game from Paris, 1858."></a>
 
 <p>
-<a href="https://github.com/kkaziruk/packet-processor-chip"><img src="img/card-packet-processor-chip.png" width="415" alt="Packet processor chip: checks every packet in hardware, then forwards, rewrites or drops it."></a>
-<a href="https://github.com/kkaziruk/tuktuk-robot"><img src="img/card-tuktuk-robot.png" width="415" alt="Tuk-tuk: self-driving, with lane following, sign reading and recovery."></a>
-<a href="https://github.com/kkaziruk/hesburgh-matching"><img src="img/card-hesburgh-matching.png" width="415" alt="Hesburgh Lecture Matching: exact constrained assignment of 41 professors to 52 clubs."></a>
-<a href="https://github.com/kkaziruk/voxa"><img src="img/card-voxa.png" width="415" alt="Voxa: real-time AI tutoring over an ordinary phone call."></a>
+<a href="https://github.com/kkaziruk/packet-processor-chip"><img src="img/card-packet-processor-chip.png" width="415" alt="Packet processor chip: checks every packet, then forwards, rewrites or drops it."></a>
+<a href="https://github.com/kkaziruk/tuktuk-robot"><img src="img/card-tuktuk-robot.png" width="415" alt="Tuk-tuk: follows a lane, reads signs, and tells you what it's doing."></a>
+<a href="https://github.com/kkaziruk/hesburgh-matching"><img src="img/card-hesburgh-matching.png" width="415" alt="Hesburgh Lecture Matching: matches professors with alumni clubs."></a>
+<a href="https://github.com/kkaziruk/voxa"><img src="img/card-voxa.png" width="415" alt="Voxa: an AI tutor you can phone."></a>
 <a href="https://github.com/kkaziruk/foundfolio"><img src="img/card-foundfolio.png" width="415" alt="FoundFolio: lost and found for university campuses."></a>
-<a href="https://github.com/kkaziruk/c-from-the-ground-up"><img src="img/card-c-from-the-ground-up.png" width="415" alt="C from the ground up: a chess rules engine, fractals and data structures in plain C."></a>
+<a href="https://github.com/kkaziruk/c-from-the-ground-up"><img src="img/card-c-from-the-ground-up.png" width="415" alt="C from the ground up: a chess game, fractals and more, in C."></a>
 </p>
 
-| | The problem | See it |
-|---|---|---|
-| **Packet processor chip** | Verify, match and rewrite network packets in hardware, one byte per clock, taken from RTL to a final 180 nm layout. With Kevin Vuong and Solbee Kang. Tapeout is planned for January 2027 | [Interactive walkthrough](https://kkaziruk.github.io/packet-processor-chip/) |
-| **Tuk-tuk** | Pick out the road with one camera against grass, shade and patterned carpet, and recover after a push | [Project site](https://kkaziruk.github.io/tuktuk-robot/) |
-| **Hesburgh Lecture Matching** | Constrained assignment, solved exactly. First-choice lectures rose from 23 clubs to 31 of 52 | [Open the matcher](https://kkaziruk.github.io/hesburgh-matching/) |
-| **Voxa** | Run a live spoken lesson over 8 kHz phone audio, with interruption handling | [How a call works](https://github.com/kkaziruk/voxa#a-call-end-to-end) |
-| **FoundFolio** | One record of every lost item, with a different view for staff, students and administrators | [How it works](https://github.com/kkaziruk/foundfolio) |
-| **C from the ground up** | A chess rules engine with castling, en passant and pins, checked against published position counts | [The chess program](https://github.com/kkaziruk/c-from-the-ground-up) |
+**[Packet processor chip](https://github.com/kkaziruk/packet-processor-chip).** A network chip I designed with Kevin Vuong and Solbee Kang. It checks each packet, then forwards it, rewrites it or drops it. Manufacturing is planned for January 2027. [Follow a packet through it](https://kkaziruk.github.io/packet-processor-chip/)
 
-**Also here:** [Prompt Guardian](https://github.com/kkaziruk/prompt-guardian), a Chrome extension that scores how much work a prompt hands to an AI. [Tactile shirt](https://github.com/kkaziruk/tactile-shirt), two pressure-sensing grids and a live heatmap. [NCAA scoreboard](https://github.com/kkaziruk/ncaa-scoreboard-android) for Android. [Asteroids](https://github.com/kkaziruk/asteroids) in Python.
+**[Tuk-tuk](https://github.com/kkaziruk/tuktuk-robot).** My autonomous auto rickshaw. It follows a lane, reads the signs at intersections, and tells you out loud what it's doing. [See the build](https://kkaziruk.github.io/tuktuk-robot/)
+
+**[Hesburgh Lecture Matching](https://github.com/kkaziruk/hesburgh-matching).** The tool I built to match Notre Dame professors with the alumni clubs that want them to speak. [Open the matcher](https://kkaziruk.github.io/hesburgh-matching/)
+
+**[Voxa](https://github.com/kkaziruk/voxa).** An AI tutor you can phone, built with Mahmoud "Mansy" Hafez. You call a number, say what you want to learn, and it teaches you in your own language.
+
+**[FoundFolio](https://github.com/kkaziruk/foundfolio).** A lost and found for university campuses.
+
+**[C from the ground up](https://github.com/kkaziruk/c-from-the-ground-up).** My C from Fundamentals of Computing: a two-player chess game, fractals and more.
+
+**Also here:** [Prompt Guardian](https://github.com/kkaziruk/prompt-guardian), a Chrome extension that shows how much of the work you're handing to AI. [Tactile shirt](https://github.com/kkaziruk/tactile-shirt), which shows where you press it. [NCAA scoreboard](https://github.com/kkaziruk/ncaa-scoreboard-android), basketball scores that work offline. [Asteroids](https://github.com/kkaziruk/asteroids), in Python.
 
 <sub>The board above is drawn by [a short Python script](studio/make_header.py).</sub>

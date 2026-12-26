@@ -69,16 +69,16 @@ def court():
 
 # name: piece, title, one line, picture
 PROJECTS = {
-    "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet in hardware, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=STAGE)),
-    "tuktuk-robot": ("n", "Tuk-tuk", "Self-driving, with lane following, sign reading and recovery", photo("tuktuk.jpg", fit="contain", back=STAGE)),
-    "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Exact constrained assignment of 41 professors to 52 clubs", matching()),
-    "voxa": ("b", "Voxa", "Real-time AI tutoring over an ordinary phone call", voice()),
+    "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=STAGE)),
+    "tuktuk-robot": ("n", "Tuk-tuk", "Follows a lane, reads signs, and tells you what it's doing", photo("tuktuk.jpg", fit="contain", back=STAGE)),
+    "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Matches professors with alumni clubs", matching()),
+    "voxa": ("b", "Voxa", "An AI tutor you can phone", voice()),
     "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back=BONE).replace('<div style="', '<div style="background-blend-mode:multiply;')),
-    "c-from-the-ground-up": ("p", "C from the ground up", "A chess rules engine, fractals and data structures in plain C", photo("c.jpg")),
-    "prompt-guardian": ("p", "Prompt Guardian", "Chrome extension that scores how much work a prompt hands to an AI", photo("prompt.jpg", at="center top")),
-    "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Offline-first college basketball scores for Android", court()),
-    "asteroids": ("p", "Asteroids", "The arcade game, in Python", photo("asteroids.jpg")),
-    "tactile-shirt": ("p", "Tactile shirt", "Two pressure-sensing grids and a live heatmap", photo("shirt.jpg", at="center 30%")),
+    "c-from-the-ground-up": ("p", "C from the ground up", "A chess game, fractals and more, in C", photo("c.jpg")),
+    "prompt-guardian": ("p", "Prompt Guardian", "Shows how much of the work you're handing to AI", photo("prompt.jpg", at="center top")),
+    "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Basketball scores that work offline", court()),
+    "asteroids": ("p", "Asteroids", "My version of the arcade game", photo("asteroids.jpg")),
+    "tactile-shirt": ("p", "Tactile shirt", "Shows where you press it, live", photo("shirt.jpg", at="center 30%")),
 }
 CARDS = list(PROJECTS)[:6]
 

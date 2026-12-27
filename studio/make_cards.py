@@ -82,16 +82,29 @@ def findings():
     return drawing(f'<g font-family="Sans">{"".join(out)}</g>')
 
 
+def lekochess():
+    """The planning board beside what the site holds."""
+    board = base64.b64encode((HERE / "photos" / "chess.jpg").read_bytes()).decode()
+    rows = [("5", "films"), ("6", "lessons"), ("8", "openings to start from"), ("1,158", "title games since 1886")]
+    out = [f'<image href="data:image/jpeg;base64,{board}" x="24" y="30" width="300" height="300"/>']
+    for i, (number, name) in enumerate(rows):
+        y = 70 + i * 76
+        out.append(f'<text x="352" y="{y}" fill="{BRASS}" font-family="Young" font-size="32">{number}</text>'
+                   f'<text x="352" y="{y + 25}" fill="{BONE}" font-size="18">{name}</text>')
+    return drawing(f'<g font-family="Sans">{"".join(out)}</g>')
+
+
 # name: piece, title, one line, picture
 PROJECTS = {
     "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=STAGE)),
     "tuktuk-robot": ("n", "Tuk-tuk", "Follows a lane, reads signs, and tells you what it's doing", photo("tuktuk.jpg", fit="contain", back=STAGE)),
     "tactile-shirt": ("p", "Tactile shirt", "Tells how you're bench pressing", photo("shirt.jpg", at="center bottom")),
-    "chess-improvement-system": ("p", "Chess improvement system", "Finds what costs me points, then trains it", findings()),
+    "lekochess": ("p", "Lekochess", "Films, lessons and a board for testing plans", lekochess()),
     "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Matches professors with alumni clubs", matching()),
     "voxa": ("b", "Voxa", "An AI tutor you can phone", voice()),
     "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back=BONE).replace('<div style="', '<div style="background-blend-mode:multiply;')),
     "c-from-the-ground-up": ("p", "C from the ground up", "A chess game, fractals and more, in C", photo("c.jpg")),
+    "chess-improvement-system": ("p", "Chess improvement system", "Finds what costs me points, then trains it", findings()),
     "prompt-guardian": ("p", "Prompt Guardian", "Shows how much of the work you're handing to AI", photo("prompt.jpg", at="center top")),
     "ncaa-scoreboard-android": ("p", "NCAA scoreboard", "Basketball scores that work offline", court()),
     "asteroids": ("p", "Asteroids", "My version of the arcade game", photo("asteroids.jpg")),

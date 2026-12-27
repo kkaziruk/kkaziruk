@@ -86,9 +86,9 @@ def findings():
 PROJECTS = {
     "packet-processor-chip": ("k", "Packet processor chip", "Checks every packet, then forwards, rewrites or drops it", photo("chip.jpg", fit="contain", back=STAGE)),
     "tuktuk-robot": ("n", "Tuk-tuk", "Follows a lane, reads signs, and tells you what it's doing", photo("tuktuk.jpg", fit="contain", back=STAGE)),
+    "tactile-shirt": ("p", "Tactile shirt", "Tells how you're bench pressing", photo("shirt.jpg", at="center bottom")),
     "chess-improvement-system": ("p", "Chess improvement system", "Finds what costs me points, then trains it", findings()),
     "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Matches professors with alumni clubs", matching()),
-    "tactile-shirt": ("p", "Tactile shirt", "Tells how you're bench pressing", photo("shirt.jpg", at="center bottom")),
     "voxa": ("b", "Voxa", "An AI tutor you can phone", voice()),
     "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back=BONE).replace('<div style="', '<div style="background-blend-mode:multiply;')),
     "c-from-the-ground-up": ("p", "C from the ground up", "A chess game, fractals and more, in C", photo("c.jpg")),

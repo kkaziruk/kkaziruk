@@ -7,7 +7,7 @@
 <a href="https://kkaziruk.github.io/lekochess/"><img src="img/card-lekochess.png" width="415" alt="Lekochess: shows what costs you points in your own games."></a>
 <a href="https://kkaziruk.github.io/hesburgh-matching/"><img src="img/card-hesburgh-matching.png" width="415" alt="Hesburgh Lecture Matching: matches professors with alumni clubs."></a>
 <a href="https://github.com/kkaziruk/voxa"><img src="img/card-voxa.png" width="415" alt="Voxa: an AI tutor you can phone."></a>
-<a href="https://github.com/kkaziruk/foundfolio"><img src="img/card-foundfolio.png" width="415" alt="FoundFolio: lost and found for university campuses."></a>
+<a href="https://foundfolio.vercel.app"><img src="img/card-foundfolio.png" width="415" alt="FoundFolio: lost and found for university campuses."></a>
 <a href="https://github.com/kkaziruk/c-from-the-ground-up"><img src="img/card-c-from-the-ground-up.png" width="415" alt="C from the ground up: a two-player chess game and other coursework."></a>
 </p>
 
@@ -23,7 +23,7 @@
 
 **[Voxa](https://github.com/kkaziruk/voxa).** An AI tutor you can phone, built with Mahmoud "Mansy" Hafez. You call a number, say what you want to learn, and it teaches you in your own language.
 
-**[FoundFolio](https://github.com/kkaziruk/foundfolio).** A lost and found for university campuses. Students search for what they lost, and staff log what is handed in. I wrote the code, and built it with Jane Henry-Naiho.
+**[FoundFolio](https://foundfolio.vercel.app).** A lost and found for university campuses. Students search for what they lost, and staff log what is handed in. I wrote the code. My teammate was Jane Henry-Naiho. [Try the demo](https://foundfolio.vercel.app/demo) · [Code](https://github.com/kkaziruk/foundfolio)
 
 **[C from the ground up](https://github.com/kkaziruk/c-from-the-ground-up).** My C coursework from Fundamentals of Computing. The biggest piece is a two-player chess game.
 

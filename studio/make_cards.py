@@ -90,7 +90,7 @@ PROJECTS = {
     "lekochess": ("p", "Lekochess", "Shows what costs you points in your own games", findings()),
     "hesburgh-matching": ("q", "Hesburgh Lecture Matching", "Matches professors with alumni clubs", matching()),
     "voxa": ("b", "Voxa", "An AI tutor you can phone", voice()),
-    "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", back=BONE).replace('<div style="', '<div style="background-blend-mode:multiply;')),
+    "foundfolio": ("r", "FoundFolio", "Lost and found for university campuses", photo("foundfolio.jpg", at="center top")),
     "c-from-the-ground-up": ("p", "C from the ground up", "A two-player chess game and other coursework", photo("c.jpg")),
     "chess-improvement-system": ("p", "Chess improvement system", "Finds what costs me points, then trains it", findings()),
     "prompt-guardian": ("p", "Prompt Guardian", "Shows how much of the work you're handing to AI", photo("prompt.jpg", at="center top")),

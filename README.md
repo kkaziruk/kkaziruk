@@ -11,7 +11,7 @@
 <a href="https://github.com/kkaziruk/c-from-the-ground-up"><img src="img/card-c-from-the-ground-up.png" width="415" alt="C from the ground up: a two-player chess game and other coursework."></a>
 </p>
 
-**[Packet processor chip](https://kkaziruk.github.io/packet-processor-chip/).** A chip that checks network packets one byte at a time. A packet that passes is sent on, and one that fails is dropped. I proposed the packet router and did the physical design, from the floorplan to the final design-rule checks. My teammates were Kevin Vuong and Solbee Kang. Manufacturing is planned for January 2027. [Follow a packet through it](https://kkaziruk.github.io/packet-processor-chip/) · [Code](https://github.com/kkaziruk/packet-processor-chip)
+**[Packet processor chip](https://kkaziruk.github.io/packet-processor-chip/).** A chip that checks each network packet one byte at a time and drops any that break its rules. It is designed for TSMC's 180 nm process. I proposed the packet router and did the physical design, from the floorplan to the final design-rule checks. My teammates were Kevin Vuong and Solbee Kang. Manufacturing is planned for January 2027. [Follow a packet through it](https://kkaziruk.github.io/packet-processor-chip/) · [Code](https://github.com/kkaziruk/packet-processor-chip)
 
 **[Tuk-tuk](https://kkaziruk.github.io/tuktuk-robot/).** My autonomous auto rickshaw. It follows a lane, reads the signs at intersections, and tells you out loud what it's doing. [See the build](https://kkaziruk.github.io/tuktuk-robot/) · [Code](https://github.com/kkaziruk/tuktuk-robot)
 
@@ -19,7 +19,7 @@
 
 **[Lekochess](https://kkaziruk.github.io/lekochess/).** My chess training site. Enter your Chess.com or Lichess name, and it shows you what is costing you points in your own games. It grew out of my [chess improvement system](https://github.com/kkaziruk/chess-improvement-system), which studies my games and finds the habits that cost me points. [Open the site](https://kkaziruk.github.io/lekochess/) · [My games](https://kkaziruk.github.io/chess-improvement-system/#map) · [Code of the first version](https://github.com/kkaziruk/chess-improvement-system)
 
-**[Hesburgh Lecture Matching](https://kkaziruk.github.io/hesburgh-matching/).** The tool I built to match Notre Dame professors with the alumni clubs that want them to speak. In the 2026 season it gave 31 of 40 clubs their first choice. My first version gave 23. [Open the matcher](https://kkaziruk.github.io/hesburgh-matching/) · [Code](https://github.com/kkaziruk/hesburgh-matching)
+**[Hesburgh Lecture Matching](https://kkaziruk.github.io/hesburgh-matching/).** The tool I built to match Notre Dame professors with the alumni clubs that want them to speak. For the 2026 season it gave 31 of the 40 clubs that asked for a speaker their first choice, up from 23 with my first version. [Open the matcher](https://kkaziruk.github.io/hesburgh-matching/) · [Code](https://github.com/kkaziruk/hesburgh-matching)
 
 **[Voxa](https://github.com/kkaziruk/voxa).** An AI tutor you can phone, built with Mahmoud "Mansy" Hafez. You call a number, say what you want to learn, and it teaches you in your own language.
 
